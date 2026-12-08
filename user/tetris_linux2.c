@@ -222,7 +222,7 @@ void reset(void){
         fclose(file); 
     }
         
-    level=1; 
+    level=1;  
     score=0;
     level_goal=1000;
     key=0;
@@ -589,14 +589,14 @@ void check_level_up(void){
         LinuxSleep(100); 
         check_line(); 
         switch(level){ 
-            case 2:  speed=8;  break;
-            case 3:  speed=7;  break;
-            case 4:  speed=6;  break;
-            case 5:  speed=5;   break;
-            case 6:  speed=4;   break;
-            case 7:  speed=3;   break;
+            case 2:  speed=1;  break;
+            case 3:  speed=1;  break;
+            case 4:  speed=1;  break;
+            case 5:  speed=2;   break;
+            case 6:  speed=2;   break;
+            case 7:  speed=2;   break;
             case 8:  speed=2;   break;
-            case 9:  speed=1;   break;
+            case 9:  speed=3;   break;
             default: speed=0;   break;
         }    
         level_up_on=0; 
