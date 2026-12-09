@@ -4,7 +4,8 @@
 #include<unistd.h>    // Sleep 대신 usleep 사용을 위함
 #include<termios.h>   // kbhit, getch 구현을 위함
 #include<fcntl.h>     // 비동기 키 입력을 위함
- 
+#include<signal.h>  
+
 #define LEFT 68   // 리눅스 방향키 (작동 방식에 맞춰 보정)
 #define RIGHT 67  
 #define UP 65     
@@ -149,13 +150,23 @@ int kbhit(void) {
     }
     return 0;
 }
+
+void restore_terminal(void) {
+    system("stty echo");
+    setcursortype(NORMALCURSOR);
+}
+
+void handle_sigint(int sig) {
+    exit(0);
+}
  
 int main(){
     int i;
     
     // 프로그램 시작 시 터미널 에코(화면 출력) 기능 강제로 끄기
     system("stty -echo"); 
-    
+    atexit(restore_terminal); 
+    signal(SIGINT, handle_sigint);
     srand((unsigned)time(NULL)); 
     setcursortype(NOCURSOR); 
     title(); 
