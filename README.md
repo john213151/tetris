@@ -1,6 +1,7 @@
 # tetris
 
 
+```text
 .
 ├── README.md
 └── user
@@ -13,6 +14,8 @@
     └── tetris_linux.c
 
 2 directories, 8 files
+```
+
 
 <img width="842" height="614" alt="tetris final stage capture" src="https://github.com/user-attachments/assets/5614bd9c-0cf6-458c-a2eb-03eaaafe808b" />
 
